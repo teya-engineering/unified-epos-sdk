@@ -37,6 +37,7 @@ object TeyaUtils {
                 finalState: PaymentStateDetails
             ) {
                 Log.d("SDK", "Missed payment response: $eposTransactionId, state: $finalState")
+                TransactionRecorder.recordPaymentIfFinal(finalState, TransactionType.Payment)
             }
 
             override fun onMissedReceiptResponse(
